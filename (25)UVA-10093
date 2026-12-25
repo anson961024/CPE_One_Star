@@ -1,0 +1,27 @@
+#include <stdio.h>
+int main() {
+    char s[10005];
+    int i, v, mx, sum, found;
+    while (scanf("%s", s) == 1) {
+        mx = 1;
+        sum = 0;
+        for (i = 0; s[i]; i++) {
+            if (s[i] >= '0' && s[i] <= '9') v = s[i] - '0';
+            else if (s[i] >= 'A' && s[i] <= 'Z') v = s[i] - 'A' + 10;
+            else if (s[i] >= 'a' && s[i] <= 'z') v = s[i] - 'a' + 36;
+            else continue;
+            sum += v;
+            if (v > mx) mx = v;
+        }
+        found = 0;
+        for (i = mx; i < 62; i++) {
+            if (sum % i == 0) {
+                printf("%d\n", i + 1);
+                found = 1;
+                break;
+            }
+        }
+        if (!found) printf("such number is impossible!\n");
+    }
+    return 0;
+}
