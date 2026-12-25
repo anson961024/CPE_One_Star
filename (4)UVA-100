@@ -1,0 +1,21 @@
+#include <stdio.h>
+int main() {
+    int i, j, a, b, k, max_len, len;
+    long long n;
+    while (scanf("%d %d", &i, &j) == 2) {
+        a = i < j ? i : j;
+        b = i > j ? i : j;
+        max_len = 0;
+        for (k = a; k <= b; k++) {
+            n = k;
+            len = 1;
+            while (n != 1) {
+                n = (n % 2 == 1) ? 3 * n + 1 : n / 2;
+                len++;
+            }
+            if (len > max_len) max_len = len;
+        }
+        printf("%d %d %d\n", i, j, max_len);
+    }
+    return 0;
+}
