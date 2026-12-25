@@ -1,0 +1,24 @@
+#include <stdio.h>
+#include <string.h>
+int main() {
+    int n, b[105], seen[20005], i, j, cas = 0, ok;
+    while (scanf("%d", &n) == 1) {
+        ok = 1;
+        for (i = 0; i < n; i++) {
+            scanf("%d", &b[i]);
+            if (b[i] < 1 || (i > 0 && b[i] <= b[i - 1])) ok = 0;
+        }
+        memset(seen, 0, sizeof(seen));
+        for (i = 0; i < n && ok; i++) {
+            for (j = i; j < n; j++) {
+                if (seen[b[i] + b[j]]) {
+                    ok = 0;
+                    break;
+                }
+                seen[b[i] + b[j]] = 1;
+            }
+        }
+        printf("Case #%d: It is %sa B2-Sequence.\n\n", ++cas, ok ? "" : "not ");
+    }
+    return 0;
+}
