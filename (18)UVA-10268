@@ -1,0 +1,28 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+long long a[1000005];
+char buf[10000005];
+int main() {
+    long long x, ans, p;
+    int n, i;
+    char *tok;
+    while (scanf("%lld", &x) == 1) {
+        getchar();
+        if (!fgets(buf, sizeof(buf), stdin)) break;
+        n = 0;
+        tok = strtok(buf, " \t\r\n");
+        while (tok) {
+            a[n++] = atoll(tok);
+            tok = strtok(NULL, " \t\r\n");
+        }
+        ans = 0;
+        p = 1;
+        for (i = n - 2; i >= 0; i--) {
+            ans += a[i] * (n - 1 - i) * p;
+            p *= x;
+        }
+        printf("%lld\n", ans);
+    }
+    return 0;
+}
