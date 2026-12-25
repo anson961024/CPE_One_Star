@@ -1,0 +1,22 @@
+#include <stdio.h>
+#include <string.h>
+int main() {
+    char a[1005], b[1005];
+    int cntA[26], cntB[26], i, k, len;
+    while (fgets(a, sizeof(a), stdin) && fgets(b, sizeof(b), stdin)) {
+        memset(cntA, 0, sizeof(cntA));
+        memset(cntB, 0, sizeof(cntB));
+        len = strlen(a);
+        for (i = 0; i < len; i++)
+            if (a[i] >= 'a' && a[i] <= 'z') cntA[a[i] - 'a']++;
+        len = strlen(b);
+        for (i = 0; i < len; i++)
+            if (b[i] >= 'a' && b[i] <= 'z') cntB[b[i] - 'a']++;
+        for (i = 0; i < 26; i++) {
+            k = cntA[i] < cntB[i] ? cntA[i] : cntB[i];
+            while (k--) putchar('a' + i);
+        }
+        putchar('\n');
+    }
+    return 0;
+}
