@@ -1,0 +1,13 @@
+#include <stdio.h>
+int main() {
+    const char *week[7] = {"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
+    int days[12] = {10, 21, 7, 4, 9, 6, 11, 8, 5, 10, 7, 12};
+    int t, m, d, idx;
+    scanf("%d", &t);
+    while (t--) {
+        scanf("%d %d", &m, &d);
+        idx = ((d - days[m - 1]) % 7 + 8) % 7;
+        printf("%s\n", week[idx]);
+    }
+    return 0;
+}
