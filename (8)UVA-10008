@@ -1,0 +1,24 @@
+#include <stdio.h>
+#include <ctype.h>
+int main() {
+    int n, i, j, cnt[26] = {0}, maxc = 0;
+    char line[10005];
+    scanf("%d", &n);
+    fgets(line, sizeof(line), stdin);
+    for (i = 0; i < n; i++) {
+        fgets(line, sizeof(line), stdin);
+        for (j = 0; line[j]; j++) {
+            if (isalpha((unsigned char)line[j])) {
+                int idx = toupper((unsigned char)line[j]) - 'A';
+                cnt[idx]++;
+                if (cnt[idx] > maxc) maxc = cnt[idx];
+            }
+        }
+    }
+    for (i = maxc; i >= 1; i--) {
+        for (j = 0; j < 26; j++) {
+            if (cnt[j] == i) printf("%c %d\n", 'A' + j, i);
+        }
+    }
+    return 0;
+}
