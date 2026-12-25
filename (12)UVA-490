@@ -1,0 +1,20 @@
+#include <stdio.h>
+#include <string.h>
+int main() {
+    char s[105][105];
+    int n = 0, max_len = 0, len, i, j;
+    while (fgets(s[n], sizeof(s[n]), stdin)) {
+        len = strlen(s[n]);
+        if (len > 0 && s[n][len - 1] == '\n') s[n][--len] = '\0';
+        if (len > max_len) max_len = len;
+        n++;
+    }
+    for (j = 0; j < max_len; j++) {
+        for (i = n - 1; i >= 0; i--) {
+            if (j < (int)strlen(s[i])) putchar(s[i][j]);
+            else putchar(' ');
+        }
+        putchar('\n');
+    }
+    return 0;
+}
