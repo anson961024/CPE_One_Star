@@ -1,0 +1,40 @@
+#include <stdio.h>
+int main() {
+    const char *tab = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    int t, cost[36], n, q, cas, b, min_cost, c, first, i;
+    unsigned int num, tmp;
+    int total[37];
+    scanf("%d", &t);
+    for (cas = 1; cas <= t; cas++) {
+        for (i = 0; i < 36; i++) scanf("%d", &cost[i]);
+        scanf("%d", &n);
+        printf("Case %d:\n", cas);
+        while (n--) {
+            scanf("%u", &num);
+            min_cost = 2147483647;
+            for (b = 2; b <= 36; b++) {
+                c = 0;
+                tmp = num;
+                if (tmp == 0) c = cost[0];
+                while (tmp > 0) {
+                    c += cost[tmp % b];
+                    tmp /= b;
+                }
+                total[b] = c;
+                if (c < min_cost) min_cost = c;
+            }
+            printf("Cheapest base(s) for number %u:", num);
+            first = 1;
+            for (b = 2; b <= 36; b++) {
+                if (total[b] == min_cost) {
+                    if (!first) putchar(' ');
+                    printf(" %d", b);
+                    first = 0;
+                }
+            }
+            putchar('\n');
+        }
+        if (cas < t) putchar('\n');
+    }
+    return 0;
+}
