@@ -1,0 +1,16 @@
+#include <stdio.h>
+#include <math.h>
+int main() {
+    int s, n, i;
+    double p, q;
+    scanf("%d", &s);
+    while (s--) {
+        scanf("%d %lf %d", &n, &p, &i);
+        if (p == 0.0) printf("0.0000\n");
+        else {
+            q = 1.0 - p;
+            printf("%.4f\n", pow(q, i - 1) * p / (1.0 - pow(q, n)));
+        }
+    }
+    return 0;
+}
