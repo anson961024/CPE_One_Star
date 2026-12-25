@@ -1,0 +1,13 @@
+#include <stdio.h>
+int main() {
+    int t, a, b, i, cas, sum;
+    scanf("%d", &t);
+    for (cas = 1; cas <= t; cas++) {
+        scanf("%d %d", &a, &b);
+        sum = 0;
+        for (i = a; i <= b; i++)
+            if (i % 2 == 1) sum += i;
+        printf("Case %d: %d\n", cas, sum);
+    }
+    return 0;
+}
