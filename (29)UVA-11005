@@ -1,7 +1,6 @@
 #include <stdio.h>
 int main() {
-    const char *tab = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    int t, cost[36], n, q, cas, b, min_cost, c, first, i;
+    int t, cost[36], n, cas, b, min_cost, c, i;
     unsigned int num, tmp;
     int total[37];
     scanf("%d", &t);
@@ -24,13 +23,8 @@ int main() {
                 if (c < min_cost) min_cost = c;
             }
             printf("Cheapest base(s) for number %u:", num);
-            first = 1;
             for (b = 2; b <= 36; b++) {
-                if (total[b] == min_cost) {
-                    if (!first) putchar(' ');
-                    printf(" %d", b);
-                    first = 0;
-                }
+                if (total[b] == min_cost) printf(" %d", b);
             }
             putchar('\n');
         }
