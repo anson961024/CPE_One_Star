@@ -1,0 +1,20 @@
+#include <stdio.h>
+int main() {
+    int t, n, p, h, i, day, lost;
+    char hartal[3655];
+    scanf("%d", &t);
+    while (t--) {
+        scanf("%d %d", &n, &p);
+        for (i = 0; i <= n; i++) hartal[i] = 0;
+        for (i = 0; i < p; i++) {
+            scanf("%d", &h);
+            for (day = h; day <= n; day += h) hartal[day] = 1;
+        }
+        lost = 0;
+        for (day = 1; day <= n; day++) {
+            if (day % 7 != 6 && day % 7 != 0 && hartal[day]) lost++;
+        }
+        printf("%d\n", lost);
+    }
+    return 0;
+}
