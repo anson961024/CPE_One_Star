@@ -1,0 +1,47 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    int n, top, north, west, south, east, bottom, tmp;
+    char cmd[16];
+
+    while (scanf("%d", &n) == 1 && n != 0) {
+        top = 1;
+        north = 2;
+        west = 3;
+        bottom = 7 - top;
+        east = 7 - west;
+        south = 7 - north;
+
+        while (n--) {
+            scanf("%s", cmd);
+            if (strcmp(cmd, "north") == 0) {
+                tmp = top;
+                top = south;
+                south = bottom;
+                bottom = north;
+                north = tmp;
+            } else if (strcmp(cmd, "south") == 0) {
+                tmp = top;
+                top = north;
+                north = bottom;
+                bottom = south;
+                south = tmp;
+            } else if (strcmp(cmd, "east") == 0) {
+                tmp = top;
+                top = west;
+                west = bottom;
+                bottom = east;
+                east = tmp;
+            } else if (strcmp(cmd, "west") == 0) {
+                tmp = top;
+                top = east;
+                east = bottom;
+                bottom = west;
+                west = tmp;
+            }
+        }
+        printf("%d\n", top);
+    }
+    return 0;
+}
