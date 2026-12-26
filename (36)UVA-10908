@@ -1,0 +1,33 @@
+#include <stdio.h>
+int main() {
+    int t, m, n, q, r, c, k, i, j, ok, side;
+    char g[105][105], ch;
+    scanf("%d", &t);
+    while (t--) {
+        scanf("%d %d %d", &m, &n, &q);
+        for (i = 0; i < m; i++) scanf("%s", g[i]);
+        printf("%d %d %d\n", m, n, q);
+        while (q--) {
+            scanf("%d %d", &r, &c);
+            ch = g[r][c];
+            k = 0;
+            while (1) {
+                if (r - k - 1 < 0 || r + k + 1 >= m || c - k - 1 < 0 || c + k + 1 >= n) break;
+                ok = 1;
+                for (i = r - k - 1; i <= r + k + 1 && ok; i++) {
+                    for (j = c - k - 1; j <= c + k + 1; j++) {
+                        if (g[i][j] != ch) {
+                            ok = 0;
+                            break;
+                        }
+                    }
+                }
+                if (!ok) break;
+                k++;
+            }
+            side = 2 * k + 1;
+            printf("%d\n", side);
+        }
+    }
+    return 0;
+}
