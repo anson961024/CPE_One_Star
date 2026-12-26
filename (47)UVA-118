@@ -1,0 +1,56 @@
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    int max_x, max_y;
+    if (scanf("%d %d", &max_x, &max_y) != 2) return 0;
+
+    static int scent[55][55];
+    const char dirs[4] = {'N', 'E', 'S', 'W'};
+    const int dx[4] = {0, 1, 0, -1};
+    const int dy[4] = {1, 0, -1, 0};
+
+    int x, y;
+    char d_ch;
+    char inst[105];
+
+    while (scanf("%d %d %c", &x, &y, &d_ch) == 3) {
+        int dir = 0;
+        for (int i = 0; i < 4; i++) {
+            if (dirs[i] == d_ch) {
+                dir = i;
+                break;
+            }
+        }
+
+        if (scanf("%s", inst) != 1) break;
+
+        int lost = 0;
+        for (int i = 0; inst[i] != '\0'; i++) {
+            if (inst[i] == 'L') {
+                dir = (dir + 3) % 4;
+            } else if (inst[i] == 'R') {
+                dir = (dir + 1) % 4;
+            } else if (inst[i] == 'F') {
+                int nx = x + dx[dir];
+                int ny = y + dy[dir];
+                if (nx < 0 || nx > max_x || ny < 0 || ny > max_y) {
+                    if (!scent[x][y]) {
+                        scent[x][y] = 1;
+                        lost = 1;
+                        break;
+                    }
+                } else {
+                    x = nx;
+                    y = ny;
+                }
+            }
+        }
+
+        printf("%d %d %c", x, y, dirs[dir]);
+        if (lost) printf(" LOST");
+        putchar('\n');
+    }
+
+    return 0;
+}
