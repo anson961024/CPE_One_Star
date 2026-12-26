@@ -1,0 +1,24 @@
+#include <stdio.h>
+#include <string.h>
+int main() {
+    int n, cas, l1, l2, v1, v2, r, i;
+    char s1[35], s2[35];
+    scanf("%d", &n);
+    for (cas = 1; cas <= n; cas++) {
+        scanf("%s %s", s1, s2);
+        v1 = 0;
+        l1 = strlen(s1);
+        for (i = 0; i < l1; i++) v1 = v1 * 2 + (s1[i] - '0');
+        v2 = 0;
+        l2 = strlen(s2);
+        for (i = 0; i < l2; i++) v2 = v2 * 2 + (s2[i] - '0');
+        while (v2 != 0) {
+            r = v1 % v2;
+            v1 = v2;
+            v2 = r;
+        }
+        if (v1 > 1) printf("Pair #%d: All you need is love!\n", cas);
+        else printf("Pair #%d: Love is not all you need!\n", cas);
+    }
+    return 0;
+}
