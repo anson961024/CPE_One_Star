@@ -1,0 +1,31 @@
+#include <stdio.h>
+int main() {
+    long long n, m, a[105], cur;
+    int k, ok, i;
+    while (scanf("%lld %lld", &n, &m) == 2) {
+        ok = (n >= 2 && m >= 2);
+        k = 0;
+        cur = n;
+        if (ok) {
+            a[k++] = cur;
+            while (cur > 1) {
+                if (cur % m != 0) {
+                    ok = 0;
+                    break;
+                }
+                cur /= m;
+                a[k++] = cur;
+            }
+        }
+        if (!ok) {
+            printf("Boring!\n");
+        } else {
+            for (i = 0; i < k; i++) {
+                if (i) putchar(' ');
+                printf("%lld", a[i]);
+            }
+            putchar('\n');
+        }
+    }
+    return 0;
+}
