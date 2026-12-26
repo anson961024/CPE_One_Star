@@ -1,0 +1,80 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct {
+    char name[35];
+} Species;
+
+static Species list[1000005];
+
+int cmp_species(const void *a, const void *b) {
+    const Species *x = (const Species *)a;
+    const Species *y = (const Species *)b;
+    return strcmp(x->name, y->name);
+}
+
+static void print_case(int n) {
+    int i = 0;
+    qsort(list, (size_t)n, sizeof(Species), cmp_species);
+    while (i < n) {
+        int j = i + 1;
+        while (j < n && strcmp(list[i].name, list[j].name) == 0) {
+            j++;
+        }
+        double pct = (double)(j - i) * 100.0 / (double)n;
+        printf("%s %.4f\n", list[i].name, pct);
+        i = j;
+    }
+}
+
+int main() {
+    int t, cas = 0;
+    char line[64];
+
+    if (scanf("%d", &t) != 1) return 0;
+    if (!fgets(line, sizeof(line), stdin)) return 0;
+
+    int has_first = 0;
+    while (fgets(line, sizeof(line), stdin)) {
+        int len = (int)strlen(line);
+        while (len > 0 && (line[len - 1] == '\n' || line[len - 1] == '\r')) {
+            line[--len] = '\0';
+        }
+        if (len > 0) {
+            has_first = 1;
+            break;
+        }
+    }
+    if (!has_first) return 0;
+
+    int n = 0;
+    strcpy(list[n++].name, line);
+
+    while (fgets(line, sizeof(line), stdin)) {
+        int len = (int)strlen(line);
+        while (len > 0 && (line[len - 1] == '\n' || line[len - 1] == '\r')) {
+            line[--len] = '\0';
+        }
+        if (len == 0) {
+            if (n > 0) {
+                if (cas > 0) putchar('\n');
+                print_case(n);
+                cas++;
+                n = 0;
+                if (cas == t) break;
+            }
+        } else {
+            if (n < 1000004) {
+                strcpy(list[n++].name, line);
+            }
+        }
+    }
+
+    if (n > 0 && cas < t) {
+        if (cas > 0) putchar('\n');
+        print_case(n);
+    }
+
+    return 0;
+}
